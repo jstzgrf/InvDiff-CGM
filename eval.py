@@ -112,7 +112,7 @@ def main():
     use_injector = not args.no_injector
     dc_mode = "per_step" if use_injector else "final_only"
 
-    # Instantiate architecture from config (checkpoint provides all weights, no HF download needed!)
+    # Instantiate architecture from config (all weights are loaded from checkpoint).
     unet_arch = load_pretrained_sd_unet(random_init=True)
     model = InvDiffCGM(
         T=args.T,
