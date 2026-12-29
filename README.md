@@ -257,7 +257,7 @@ If you use this codebase, pretrained weights, or experimental setup in your rese
 
 > R. Gao, S. Li, J. Wang, Q. Zhu, and S. Sun, "Invertible Diffusion for Low-Memory Channel Gain Map Construction in Wireless Communication Networks," *IEEE Communications Letters*, vol. 30, pp. 1681–1685, 2026, doi: 10.1109/LCOMM.2026.3683894.
 
-You can also click the **"Cite this repository"** button on the GitHub sidebar (powered by [CITATION.cff](CITATION.cff)). Preprint available at [arXiv:2604.11255](https://arxiv.org/abs/2604.11255).
+You can also click the **"Cite this repository"** button on the GitHub sidebar (defined in [CITATION.cff](CITATION.cff)). Preprint available at [arXiv:2604.11255](https://arxiv.org/abs/2604.11255).
 
 ---
 
