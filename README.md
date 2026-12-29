@@ -40,7 +40,7 @@ Conventional unrolled diffusion solvers for radio map construction cache interme
 
 ## Highlights
 
-- **State-of-the-Art RME / CGM Fidelity**: Reaches **38.02 dB PSNR**, **0.9634 SSIM**, **0.00196 NMSE**, and **0.0123 RMSE** on the unseen-city test split of RadioMap3DSeer (verified open-source checkpoint: `38.17 dB` PSNR / `0.9638` SSIM / `0.001925` NMSE over all 8,080 test maps), achieving a **+1.83 dB PSNR** gain over RadioDiff-$k^2$ (`36.19 dB`) and outperforming RadioDiff (`35.52 dB`), RadioDiff-Flux (`35.37 dB`), RadioDiff-Inverse (`33.23 dB`), RadioUNet (`28.79 dB`), and RME-GAN (`23.68 dB`).
+- **State-of-the-Art RME / CGM Fidelity**: Reaches **38.02 dB PSNR**, **0.9634 SSIM**, **0.00196 NMSE**, and **0.0123 RMSE** on the unseen-city test split of RadioMap3DSeer (verified open-source checkpoint: `38.17 dB` PSNR / `0.9638` SSIM / `0.001925` NMSE over all 8,080 test maps), achieving a **+1.83 dB PSNR** gain over RadioDiff-<i>k</i><sup>2</sup> (`36.19 dB`) and outperforming RadioDiff (`35.52 dB`), RadioDiff-Flux (`35.37 dB`), RadioDiff-Inverse (`33.23 dB`), RadioUNet (`28.79 dB`), and RME-GAN (`23.68 dB`).
 - **Near-Constant $\mathcal{O}(1)$ Training Memory (85.59% VRAM Reduction)**: Reduces peak training GPU memory at $T=3$ from `49.0 GB` to **`6.9 GB`** (independently verified at `6.44 GB` vs. `>39.5 GB` CUDA OOM on a single A100-40GB), enabling full end-to-end training on a **single GPU** instead of the **4×A100 cluster** required by prior RadioDiff baselines.
 - **Zero-Overhead Inference & Single-GPU Online Adaptation**: Constructs $256 \times 256$ urban path-loss maps in **`0.15 s/map`** (`0.80 GB` peak VRAM at `BS=1`, matching the non-invertible baseline) and supports online fine-tuning on 50 unseen maps (`38.19 dB` in `263.7 s` on a single RTX 4090; verified `38.13 dB` in `67.1 s` at `6.44 GB` peak VRAM on A100), where non-invertible diffusion encounters OOM.
 - **Self-Contained Open-Source Release**: Provides clean PyTorch code alongside FP32 (`440.4 MB`) and FP16 (`220.5 MB`) pretrained weights with the exact orthonormal sampling operator $\mathbf{\Phi}$ bundled inside—enabling one-command reproduction of Table I, Table II, and Section IV-C without downloading Stable Diffusion v1.5 for evaluation.
@@ -56,7 +56,7 @@ Conventional unrolled diffusion solvers for radio map construction cache interme
 | RadioUNet | 28.79 | 0.8671 | 0.01308 | 0.0318 |
 | RME-GAN | 23.68 | 0.7289 | 0.12487 | 0.0982 |
 | RadioDiff | 35.52 | 0.9435 | 0.00410 | 0.0191 |
-| RadioDiff-$k^2$ | 36.19 | 0.9461 | 0.00274 | 0.0161 |
+| RadioDiff-<i>k</i><sup>2</sup> | 36.19 | 0.9461 | 0.00274 | 0.0161 |
 | RadioDiff-Inverse | 33.23 | 0.9159 | 0.00519 | 0.0210 |
 | RadioDiff-Flux | 35.37 | 0.9400 | 0.00329 | 0.0177 |
 | **InvDiff-CGM (Ours)** | **38.02** | **0.9634** | **0.00196** | **0.0123** |
