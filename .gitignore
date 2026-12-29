@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Data, weights, and experiment outputs
+data/
+datasets/
+RadioMap3DSeer/
+checkpoints/
+weights/
+outputs/
+logs/
+runs/
+*.pth
+*.pt
+*.safetensors
+*.zip
+*.tar.gz

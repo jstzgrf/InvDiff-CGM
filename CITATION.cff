@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+title: "InvDiff-CGM: Invertible Diffusion for Low-Memory Channel Gain Map Construction in Wireless Communication Networks"
+message: "If you use this software or pretrained weights in your research, please cite our IEEE Communications Letters paper below."
+type: software
+repository-code: "https://github.com/jstzgrf/InvDiff-CGM"
+url: "https://github.com/jstzgrf/InvDiff-CGM"
+authors:
+  - family-names: Gao
+    given-names: Ruifeng
+    affiliation: "School of Transportation and Civil Engineering, Nantong University, Nantong 226019, China"
+  - family-names: Li
+    given-names: Sen
+    affiliation: "School of Transportation and Civil Engineering, Nantong University, Nantong 226019, China"
+  - family-names: Wang
+    given-names: Jue
+    affiliation: "School of Information Science and Technology, Nantong University, Nantong 226019, China"
+  - family-names: Zhu
+    given-names: Qiuming
+    affiliation: "College of Electronic and Information Engineering, Nanjing University of Aeronautics and Astronautics, Nanjing 211106, China"
+  - family-names: Sun
+    given-names: Shu
+    affiliation: "School of Information Science and Electronic Engineering, Shanghai Jiao Tong University, Shanghai 200240, China"
+license: MIT
+keywords:
+  - channel gain map
+  - radio map estimation
+  - invertible diffusion model
+  - low-memory training
+  - wireless communications
+  - 6G
+preferred-citation:
+  type: article
+  title: "Invertible Diffusion for Low-Memory Channel Gain Map Construction in Wireless Communication Networks"
+  authors:
+    - family-names: Gao
+      given-names: Ruifeng
+    - family-names: Li
+      given-names: Sen
+    - family-names: Wang
+      given-names: Jue
+    - family-names: Zhu
+      given-names: Qiuming
+    - family-names: Sun
+      given-names: Shu
+  journal: "IEEE Communications Letters"
+  volume: 30
+  start: 1681
+  end: 1685
+  year: 2026
+  doi: "10.1109/LCOMM.2026.3683894"
+  identifiers:
+    - type: doi
+      value: "10.1109/LCOMM.2026.3683894"
+    - type: other
+      value: "arXiv:2604.11255"
+      description: "arXiv preprint"
