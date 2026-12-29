@@ -26,9 +26,9 @@
 
 ## Overview
 
-**InvDiff-CGM** is a dual-invertible diffusion framework for high-fidelity **Channel Gain Map (CGM)** construction from sparse observations and 2D urban environmental priors under tight GPU memory budgets.
+**InvDiff-CGM** is a dual-invertible diffusion framework for high-fidelity **Channel Gain Map (CGM)** construction—also widely studied as **Radio Map Estimation (RME)**, **path-loss map prediction**, **spectrum cartography**, and **Channel Knowledge Maps (CKMs)** in 6G environment-aware wireless networks—from sparse observations and 2D urban environmental priors under tight GPU memory budgets.
 
-Conventional unrolled diffusion solvers cache intermediate activations across both network layers and diffusion steps, resulting in $\mathcal{O}(T)$ training memory scaling. InvDiff-CGM addresses this bottleneck through three core designs:
+Conventional unrolled diffusion solvers for radio map construction cache intermediate activations across both network layers and diffusion steps, resulting in $\mathcal{O}(T)$ training memory scaling that typically requires multi-GPU clusters (e.g., 4×A100) and prohibits edge-side adaptation. InvDiff-CGM resolves this bottleneck through three core designs:
 
 1. **Multi-step Invertible Iterative Sampler**: Reformulates deterministic DDIM denoising with orthogonal data-consistency projection ($\mathcal{A}\mathcal{A}^{\mathsf{T}} = \mathbf{I}$, $\eta = 1$) into mathematically invertible coupling steps, reconstructing intermediate states on the fly during back-propagation.
 2. **Prior-Informed Invertible U-Net Noise Estimator**: Adapts a pruned 2-down / 2-up Stable Diffusion v1.5 U-Net (`conv_in`: $4 \to 12$ channels) by wrapping computationally heavy residual, self-attention, and injector layers in reversible modules, achieving near-constant $\mathcal{O}(1)$ peak training memory (**85.59% peak VRAM reduction** at $T=3$).
@@ -37,6 +37,13 @@ Conventional unrolled diffusion solvers cache intermediate activations across bo
 <p align="center">
   <img src="assets/framework.png" width="92%" alt="Overview of InvDiff-CGM"/>
 </p>
+
+## Highlights
+
+- **State-of-the-Art RME / CGM Fidelity**: Reaches **38.02 dB PSNR**, **0.9634 SSIM**, **0.00196 NMSE**, and **0.0123 RMSE** on the unseen-city test split of RadioMap3DSeer (verified open-source checkpoint: `38.17 dB` PSNR / `0.9638` SSIM / `0.001925` NMSE over all 8,080 test maps), achieving a **+1.83 dB PSNR** gain over RadioDiff-$k^2$ (`36.19 dB`) and outperforming RadioDiff (`35.52 dB`), RadioDiff-Flux (`35.37 dB`), RadioDiff-Inverse (`33.23 dB`), RadioUNet (`28.79 dB`), and RME-GAN (`23.68 dB`).
+- **Near-Constant $\mathcal{O}(1)$ Training Memory (85.59% VRAM Reduction)**: Reduces peak training GPU memory at $T=3$ from `49.0 GB` to **`6.9 GB`** (independently verified at `6.44 GB` vs. `>39.5 GB` CUDA OOM on a single A100-40GB), enabling full end-to-end training on a **single GPU** instead of the **4×A100 cluster** required by prior RadioDiff baselines.
+- **Zero-Overhead Inference & Single-GPU Online Adaptation**: Constructs $256 \times 256$ urban path-loss maps in **`0.15 s/map`** (`0.80 GB` peak VRAM at `BS=1`, matching the non-invertible baseline) and supports online fine-tuning on 50 unseen maps (`38.19 dB` in `263.7 s` on a single RTX 4090; verified `38.13 dB` in `67.1 s` at `6.44 GB` peak VRAM on A100), where non-invertible diffusion encounters OOM.
+- **Self-Contained Open-Source Release**: Provides clean PyTorch code alongside FP32 (`440.4 MB`) and FP16 (`220.5 MB`) pretrained weights with the exact orthonormal sampling operator $\mathbf{\Phi}$ bundled inside—enabling one-command reproduction of Table I, Table II, and Section IV-C without downloading Stable Diffusion v1.5 for evaluation.
 
 ---
 
