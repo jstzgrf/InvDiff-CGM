@@ -6,6 +6,7 @@
 
 [![IEEE Communications Letters](https://img.shields.io/badge/IEEE%20Commun.%20Lett.-2026-00629B.svg)](https://doi.org/10.1109/LCOMM.2026.3683894)
 [![arXiv](https://img.shields.io/badge/arXiv-2604.11255-b31b1b.svg)](https://arxiv.org/abs/2604.11255)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-jstzgrf%2FInvDiff--CGM-FFD21E.svg)](https://huggingface.co/jstzgrf/InvDiff-CGM)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB.svg)](https://www.python.org/)
 [![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C.svg)](https://pytorch.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -18,7 +19,7 @@
 <sup>4</sup>School of Information Science and Electronic Engineering, Shanghai Jiao Tong University, China
 
 **Official PyTorch Implementation**  
-[Paper (IEEE Xplore)](https://doi.org/10.1109/LCOMM.2026.3683894) · [Preprint (arXiv)](https://arxiv.org/abs/2604.11255) · [Pretrained Weights](#pretrained-weights) · [BibTeX Citation](#citation)
+[Paper (IEEE Xplore)](https://doi.org/10.1109/LCOMM.2026.3683894) · [Preprint (arXiv)](https://arxiv.org/abs/2604.11255) · [Hugging Face Weights](https://huggingface.co/jstzgrf/InvDiff-CGM) · [Pretrained Weights](#pretrained-weights) · [BibTeX Citation](#citation)
 
 </div>
 
@@ -153,10 +154,10 @@ Default scene-disjoint split:
 
 | Checkpoint | Dataset | Steps ($T$) | Sampling Operator | Size | SHA-256 (prefix) | Download |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| `invdiff_cgm_radiomap3dseer_ep50.pth` (FP32) | RadioMap3DSeer | 3 | Orthogonal block CS ($B=32, R=0.10$, bundled $\mathbf{\Phi}$) | 440.4 MB | `5d64c63f...11fec217` | [GitHub Release (v1.0.0)](https://github.com/jstzgrf/InvDiff-CGM/releases/download/v1.0.0/invdiff_cgm_radiomap3dseer_ep50.pth) |
-| `invdiff_cgm_radiomap3dseer_ep50_fp16.pth` (FP16) | RadioMap3DSeer | 3 | Orthogonal block CS ($B=32, R=0.10$, bundled $\mathbf{\Phi}$) | 220.5 MB | `1bc3f231...316cce4a` | [GitHub Release (v1.0.0)](https://github.com/jstzgrf/InvDiff-CGM/releases/download/v1.0.0/invdiff_cgm_radiomap3dseer_ep50_fp16.pth) |
+| `invdiff_cgm_radiomap3dseer_ep50.pth` (FP32) | RadioMap3DSeer | 3 | Orthogonal block CS ($B=32, R=0.10$, bundled $\mathbf{\Phi}$) | 440.4 MB | `5d64c63f...11fec217` | [GitHub Release](https://github.com/jstzgrf/InvDiff-CGM/releases/download/v1.0.0/invdiff_cgm_radiomap3dseer_ep50.pth) · [Hugging Face](https://huggingface.co/jstzgrf/InvDiff-CGM/resolve/main/invdiff_cgm_radiomap3dseer_ep50.pth) |
+| `invdiff_cgm_radiomap3dseer_ep50_fp16.pth` (FP16) | RadioMap3DSeer | 3 | Orthogonal block CS ($B=32, R=0.10$, bundled $\mathbf{\Phi}$) | 220.5 MB | `1bc3f231...316cce4a` | [GitHub Release](https://github.com/jstzgrf/InvDiff-CGM/releases/download/v1.0.0/invdiff_cgm_radiomap3dseer_ep50_fp16.pth) · [Hugging Face](https://huggingface.co/jstzgrf/InvDiff-CGM/resolve/main/invdiff_cgm_radiomap3dseer_ep50_fp16.pth) |
 
-Full SHA-256 checksums for verification:
+Both checkpoints are mirrored on Hugging Face Hub at [jstzgrf/InvDiff-CGM](https://huggingface.co/jstzgrf/InvDiff-CGM). Full SHA-256 checksums for verification:
 - `invdiff_cgm_radiomap3dseer_ep50.pth`: `5d64c63fa11a1d5e135132a447e213d9a90484a0ef57019776cffd7211fec217`
 - `invdiff_cgm_radiomap3dseer_ep50_fp16.pth`: `1bc3f231a57a4a2a45e8c11ce320a36b2a25adc5cc05aa3e08d7f03c316cce4a`
 
